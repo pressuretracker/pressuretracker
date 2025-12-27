@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blutdruck‑Tracker</title>
+  <!-- Benutzerdefinierte CSS‑Datei -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+  <!-- Header title -->
+  <header class="py-4 text-center">
+    <h1 class="h2">Blutdruck‑Tracker</h1>
+    <p class="mb-0">Verwalten und visualisieren Sie Ihre Blutdruckmessungen</p>
+  </header>
+
+  <main class="container my-4">
+    <div class="row g-4">
+      <!-- Form column -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm p-3">
+          <h2 class="h5 mb-3">Neue Messung</h2>
+          <!-- novalidate verhindert störende Browser-Popups für leere Felder -->
+          <form id="measurement-form" autocomplete="off" novalidate>
+            <div class="mb-3">
+              <label for="dateInput" class="form-label">Datum und Uhrzeit</label>
+              <!-- Einfaches Textfeld für Datum/Zeit im Format YYYY-MM-DD HH:MM -->
+              <input type="text" class="form-control" id="dateInput" placeholder="YYYY-MM-DD HH:MM">
+            </div>
+            <div class="mb-3">
+              <label for="systolicInput" class="form-label">Systolischer Wert (mmHg)</label>
+              <input type="number" class="form-control" id="systolicInput" min="0">
+            </div>
+            <div class="mb-3">
+              <label for="diastolicInput" class="form-label">Diastolischer Wert (mmHg)</label>
+              <input type="number" class="form-control" id="diastolicInput" min="0">
+            </div>
+            <div class="mb-3">
+              <label for="pulseInput" class="form-label">Puls (optional)</label>
+              <input type="number" class="form-control" id="pulseInput" min="0">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Messung hinzufügen</button>
+          </form>
+
+          <!-- Export/Import buttons -->
+          <div class="mt-4">
+            <button id="exportButton" class="btn btn-success w-100 mb-2">Daten exportieren</button>
+            <div class="input-group">
+              <input type="file" class="form-control" id="importFileInput" accept=".json">
+              <button id="importButton" class="btn btn-secondary">Importieren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart and table column -->
+      <div class="col-lg-8">
+        <div class="card shadow-sm p-3">
+          <h2 class="h5 text-center mb-3">Verlauf</h2>
+          <div class="chart-container" style="height:300px;">
+            <canvas id="bpChart"></canvas>
+          </div>
+          <table class="table table-striped mt-3">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Systolisch (mmHg)</th>
+                <th>Diastolisch (mmHg)</th>
+                <th>Puls</th>
+                <th>Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Messungen werden hier eingefügt -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
