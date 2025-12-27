@@ -24,36 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
     bpData = [];
   }
 
-  // Standardmessungen für den ersten Start (wenn keine Daten vorhanden sind).
-  const defaultData = [
-    { date: '2025-12-20 09:00', systolic: 130, diastolic: 84, pulse: 60 },
-    { date: '2025-12-20 15:00', systolic: 124, diastolic: 74, pulse: 63 },
-    { date: '2025-12-20 23:30', systolic: 132, diastolic: 75, pulse: 61 },
-    { date: '2025-12-21 10:30', systolic: 112, diastolic: 65, pulse: 77 },
-    { date: '2025-12-21 13:00', systolic: 123, diastolic: 71, pulse: 66 },
-    { date: '2025-12-21 19:15', systolic: 137, diastolic: 83, pulse: 61 },
-    { date: '2025-12-22 08:40', systolic: 130, diastolic: 94, pulse: 59 },
-    { date: '2025-12-23 08:30', systolic: 133, diastolic: 86, pulse: 56 },
-    { date: '2025-12-23 15:30', systolic: 135, diastolic: 83, pulse: 56 },
-    { date: '2025-12-23 22:25', systolic: 139, diastolic: 86, pulse: 52 },
-    { date: '2025-12-24 12:30', systolic: 139, diastolic: 86, pulse: 59 },
-    { date: '2025-12-24 20:25', systolic: 146, diastolic: 90, pulse: 62 },
-    { date: '2025-12-25 09:30', systolic: 140, diastolic: 89, pulse: 54 },
-    { date: '2025-12-25 22:25', systolic: 134, diastolic: 105, pulse: 68 },
-    { date: '2025-12-26 15:15', systolic: 130, diastolic: 78, pulse: 73 },
-    { date: '2025-12-27 10:30', systolic: 131, diastolic: 82, pulse: 76 }
-  ];
-
-  // Wenn keine Messungen vorhanden sind (z.B. beim ersten Seitenaufruf), Standardwerte laden
-  if (!saved || !Array.isArray(bpData) || bpData.length === 0) {
-    bpData = [...defaultData];
-    try {
-      localStorage.setItem('bpData', JSON.stringify(bpData));
-    } catch (err) {
-      console.warn('Konnte Standarddaten nicht im localStorage speichern:', err);
-    }
-  }
-
   const form = document.getElementById('measurement-form');
   const tableBody = document.getElementById('tableBody');
   const exportButton = document.getElementById('exportButton');
